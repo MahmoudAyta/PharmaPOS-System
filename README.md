@@ -7,7 +7,7 @@ A microservices system built with **.NET**. Two services work together, secured 
 | Service | Role | Repo |
 |---|---|---|
 | **EmployeeAdminPortal** | Employee management. Publishes employee events and proxies PharmaPOS admin data. | [EmployeeAdminPortal](https://github.com/ma7moud3zim/EmployeeAdminPortal) |
-| **PharmaPOS** | Pharmacy point of sale. Consumes employee events to sync users and exposes admin endpoints. | [PharmaPOS](https://github.com/ma7moud3zim/PharmaPOS) |
+| **PharmaPOS** | Pharmacy point of sale. Consumes employee events to sync users and exposes admin endpoints. | [PharmaPOS](https://github.com/ma7moud3zim/Pharma_POS) |
 
 ## Architecture
 
