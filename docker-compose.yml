@@ -1,9 +1,58 @@
 services:
+  pharmapos-api:
+    build:
+      context: "../Pharma - Point Of Sale/PharmaPOS"
+    ports:
+      - "5043:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: "Server=sqlserver;Database=PharmaPOSDb;User Id=sa;Password=Dev_Passw0rd!;TrustServerCertificate=true;"
+      RabbitMQ__Host: rabbitmq
+      Keycloak__Authority: http://localhost:8080/realms/pharmapos
+      Keycloak__MetadataAddress: http://keycloak:8080/realms/pharmapos/.well-known/openid-configuration
+      Keycloak__Audience: pharmapos-api
+      Keycloak__ClientSecret: dev-pharmapos-secret
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+
+  employee-admin-api:
+    build:
+      context: "../Employee Admin Portal/EmployeeAdminPortal/EmployeeAdminPortal"
+    ports:
+      - "5237:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: "Server=sqlserver;Database=EmployeesDb;User Id=sa;Password=Dev_Passw0rd!;TrustServerCertificate=true;"
+      RabbitMQ__Host: rabbitmq
+      Keycloak__BaseUrl: http://keycloak:8080
+      Keycloak__PublicUrl: http://localhost:8080
+      Keycloak__Realm: pharmapos
+      Keycloak__ClientId: employee-portal-api
+      Keycloak__ClientSecret: dev-employee-secret
+      PharmaPOS__BaseUrl: http://pharmapos-api:8080
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+
   rabbitmq:
     image: rabbitmq:3-management
     ports:
       - "5672:5672"
       - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
 
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2022-latest
@@ -14,6 +63,11 @@ services:
       - "1433:1433"
     volumes:
       - sqldata:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P 'Dev_Passw0rd!' -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
 
   keycloak:
     image: quay.io/keycloak/keycloak:26.0.7
@@ -21,6 +75,8 @@ services:
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
       KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_HOSTNAME: http://localhost:8080
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
     ports:
       - "8080:8080"
     volumes:
