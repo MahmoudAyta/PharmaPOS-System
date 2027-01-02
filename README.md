@@ -2,8 +2,6 @@
 
 A microservices system built with **.NET**. Two services work together: employee changes in one service create and update users in the other. Authentication is handled by **Keycloak**, and the services talk through **RabbitMQ** and REST. The whole system starts with one command.
 
-![PharmaPOS users list showing a user created from an employee](docs/pharmapos-users.png)
-
 ## Services
 
 | Service | Role | Repo |
