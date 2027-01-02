@@ -96,13 +96,17 @@ The first build takes a few minutes. When the logs show both APIs listening, ope
 4. `GET /api/Admin/users`. The new employee is there with the same `id`.
 5. Back in EmployeeAdminPortal, `GET /api/PharmaPOS/users` returns the same list through a service-to-service call.
 
-| EmployeeAdminPortal | PharmaPOS |
-|---|---|
-| ![EmployeeAdminPortal Swagger](docs/employee-swagger.png) | ![PharmaPOS Swagger](docs/pharmapos-swagger.png) |
+**EmployeeAdminPortal**
 
-![Creating an employee](docs/create-employee.png)
+![EmployeeAdminPortal Swagger](https://github.com/user-attachments/assets/f2fcaa1e-143d-492e-9b5a-e8fa20d2d56b)
 
-![RabbitMQ queues](docs/rabbitmq.png)
+**PharmaPOS**
+
+![PharmaPOS Swagger](https://github.com/user-attachments/assets/10817aa5-280d-4e53-b35f-c3d6b38f3b13)
+
+![Creating an employee](https://github.com/user-attachments/assets/a4abbfc6-5709-4e2f-a641-6cc42ec615fe)
+
+![RabbitMQ queues](https://github.com/user-attachments/assets/95a4a13f-5146-4ea1-b0f8-712b305c76f4)
 
 To stop everything: `docker compose down`.
 
